@@ -1,25 +1,16 @@
-# ============================================================
-# 02_complexity.R
-# Hausmann side: the Economic Complexity Index and its link to income
-# Runs on the example trade data bundled in the economiccomplexity package.
-# (Real BACI trade data plugs in the exact same way — see note at the bottom.)
-# ============================================================
+==
 
 library(economiccomplexity)
 library(tidyverse)
 
-# ------------------------------------------------------------
-# 1. The example data
-# ------------------------------------------------------------
 # Trade matrix: which country exports which product, and how much
 head(world_trade_avg_1998_to_2000)   # columns: country, product, value
 
 # Per-capita GDP for the same countries
 head(world_gdp_avg_1998_to_2000)     # columns: country, value
 
-# ------------------------------------------------------------
+
 # 2. Balassa Index (Revealed Comparative Advantage)
-# ------------------------------------------------------------
 # Is a country a competitive exporter of a given product? (RCA > 1 = yes)
 bi <- balassa_index(world_trade_avg_1998_to_2000)
 
@@ -35,9 +26,8 @@ pci <- com$complexity_index_product   # Product Complexity Index, per product
 sort(eci, decreasing = TRUE) |> head(10)
 sort(eci) |> head(10)
 
-# ------------------------------------------------------------
 # 4. Does complexity go with income? (Hausmann's core claim)
-# ------------------------------------------------------------
+
 # Put the ECI vector into a tidy table
 eci_df <- tibble(country = names(eci), eci = as.numeric(eci))
 
@@ -70,16 +60,5 @@ ggsave("complexity_income.png", width = 8, height = 5, dpi = 300)
 # ------------------------------------------------------------
 # How related are products, based on which countries co-export them?
 pro <- proximity(bi)
-# pro$proximity_country and pro$proximity_product are the proximity matrices
-# used later to build the product space network and relatedness density.
 
-# ============================================================
-# NEXT STEP: the growth test (needs real, multi-year trade data)
-# ============================================================
-# The example data above is a single 1998-2000 average, so it shows the
-# LEVEL relationship (complex economies are richer) but not the GROWTH test.
-# With real BACI data covering many years, the logic is:
-#   1. compute ECI for each country in a base year (e.g. 2005)
-#   2. compute each country's GDP-per-capita growth over 2005-2020 (WDI)
-#   3. regress subsequent growth on base-year ECI, controlling for
-#      base-year income  ->  a positive ECI coefficient supports Hausmann
+
