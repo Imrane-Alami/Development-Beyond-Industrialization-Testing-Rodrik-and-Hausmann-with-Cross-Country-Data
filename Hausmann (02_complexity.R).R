@@ -55,10 +55,6 @@ ggplot(cx, aes(x = eci, y = log_gdp)) +
 
 ggsave("complexity_income.png", width = 8, height = 5, dpi = 300)
 
-# ------------------------------------------------------------
-# 5. (Optional) Proximity — the basis of the "product space"
-# ------------------------------------------------------------
-# How related are products, based on which countries co-export them?
-pro <- proximity(bi)
+
 
 
